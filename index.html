@@ -1,15 +1,25 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZ8ZWV6D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>СПАДЧЫНА — Беларусь в Minecraft | Скачать карты Беларуси Minecraft 1.12.2</title>
+
+    <!-- Google Consent Mode v2 (по умолчанию всё запрещено до согласия) -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+        });
+        gtag('js', new Date());
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZ8ZWV6D"></script>
 
     <!-- Верификация Google и Яндекс -->
     <meta name="yandex-verification" content="cba8d2149bfe2e2d" />
@@ -1343,12 +1353,6 @@
             line-height: 1.55;
         }
 
-        .cookie-banner-text a {
-            color: #6ee7b7;
-            text-decoration: underline;
-            cursor: pointer;
-        }
-
         .cookie-banner-actions {
             display: flex;
             flex-wrap: wrap;
@@ -1633,7 +1637,6 @@
         <!-- VIEW: HOME -->
         <section id="view-home" class="view active">
             <div class="hero">
-                <!-- Background slideshow from project photos -->
                 <div class="hero-bg" id="hero-bg" title="Нажмите, чтобы увеличить фото">
                     <div class="hero-bg-slide"></div>
                     <div class="hero-bg-slide"></div>
@@ -2030,62 +2033,58 @@
 
             /* ========== COOKIE CONSENT LOGIC ========== */
             function loadAnalyticsIfAllowed() {
-    var consent = localStorage.getItem(COOKIE_KEY);
-    if (consent !== "accepted") return;
+                var consent = localStorage.getItem(COOKIE_KEY);
+                if (consent !== "accepted") return;
 
-    // Защита от повторной загрузки
-    if (window.__analyticsLoaded) return;
-    window.__analyticsLoaded = true;
+                if (window.__analyticsLoaded) return;
+                window.__analyticsLoaded = true;
 
-    // ===== 1. Яндекс.Метрика (ID 99928767) =====
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {
-            if (document.scripts[j].src === r) { return; }
-        }
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
-    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+                // Обновляем Consent Mode v2 для GTM / GA4
+                if (typeof gtag === "function") {
+                    gtag('consent', 'update', {
+                        ad_storage: 'granted',
+                        analytics_storage: 'granted',
+                        ad_user_data: 'granted',
+                        ad_personalization: 'granted'
+                    });
+                }
 
-    ym(99928767, "init", {
-        clickmap: true,
-        trackLinks: true,
-        accurateTrackBounce: true,
-        webvisor: true
-    });
+                // ===== Яндекс.Метрика (ID 99928767) =====
+                (function(m,e,t,r,i,k,a){
+                    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+                    m[i].l=1*new Date();
+                    for (var j = 0; j < document.scripts.length; j++) {
+                        if (document.scripts[j].src === r) { return; }
+                    }
+                    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+                })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
-    // ===== 2. Google Analytics 4 (ID G-0MFVPYPF5F) =====
-    var GA_ID = "G-0MFVPYPF5F";
+                ym(99928767, "init", {
+                    clickmap: true,
+                    trackLinks: true,
+                    accurateTrackBounce: true,
+                    webvisor: true
+                });
 
-    var gaScript = document.createElement("script");
-    gaScript.async = true;
-    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
-    document.head.appendChild(gaScript);
+                // ===== Google Analytics 4 (ID G-0MFVPYPF5F) =====
+                // Если GA4 уже настроен внутри GTM (GTM-NZ8ZWV6D), этот блок можно убрать,
+                // чтобы не было двойного подсчёта просмотров.
+                var GA_ID = "G-0MFVPYPF5F";
+                var gaScript = document.createElement("script");
+                gaScript.async = true;
+                gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+                document.head.appendChild(gaScript);
 
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){ dataLayer.push(arguments); }
-    window.gtag = gtag;
+                window.dataLayer = window.dataLayer || [];
+                if (typeof window.gtag !== "function") {
+                    window.gtag = function(){ window.dataLayer.push(arguments); };
+                }
 
-    gtag("js", new Date());
-    gtag("config", GA_ID, {
-        anonymize_ip: true,
-        send_page_view: true
-    });
-}
-
-                // Здесь можно подключить Яндекс.Метрику и Google Analytics после согласия:
-                // Пример Яндекс.Метрики:
-                // (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)}; ...})(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-                // ym(НОМЕР_СЧЕТЧИКА, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
-                //
-                // Пример Google Analytics (gtag.js):
-                // var s = document.createElement('script'); s.async = true;
-                // s.src = 'https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX';
-                // document.head.appendChild(s);
-                // window.dataLayer = window.dataLayer || [];
-                // function gtag(){dataLayer.push(arguments);}
-                // gtag('js', new Date());
-                // gtag('config', 'G-XXXXXXX');
+                gtag("js", new Date());
+                gtag("config", GA_ID, {
+                    anonymize_ip: true,
+                    send_page_view: true
+                });
             }
 
             window.setCookieConsent = function (choice) {
@@ -2097,6 +2096,14 @@
                     window.showToast(dict.cookie_accepted_toast);
                     loadAnalyticsIfAllowed();
                 } else {
+                    if (typeof gtag === "function") {
+                        gtag('consent', 'update', {
+                            ad_storage: 'denied',
+                            analytics_storage: 'denied',
+                            ad_user_data: 'denied',
+                            ad_personalization: 'denied'
+                        });
+                    }
                     window.showToast(dict.cookie_declined_toast);
                 }
             };
@@ -2392,7 +2399,6 @@
                 if (key === "faq") {
                     var list = faqItems[lang] || faqItems.ru;
                     var html = "";
-                    // Все вопросы изначально закрыты — пользователь сам раскрывает
                     for (var i = 0; i < list.length; i++) {
                         html +=
                             '<div class="faq-item">' +
