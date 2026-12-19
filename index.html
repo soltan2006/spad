@@ -2024,8 +2024,23 @@
 
             /* ========== COOKIE CONSENT LOGIC ========== */
             function loadAnalyticsIfAllowed() {
-                var consent = localStorage.getItem(COOKIE_KEY);
-                if (consent !== "accepted") return;
+    var consent = localStorage.getItem(COOKIE_KEY);
+    if (consent !== "accepted") return;
+
+    // Загружаем Яндекс.Метрику только после согласия
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(99928767, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+}
 
                 // Здесь можно подключить Яндекс.Метрику и Google Analytics после согласия:
                 // Пример Яндекс.Метрики:
