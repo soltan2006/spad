@@ -893,6 +893,7 @@
             width: 100%;
             max-width: 780px;
             max-height: 88vh;
+            max-height: 88dvh;
             background: var(--bg-surface);
             border: 1px solid var(--border-bright);
             border-radius: 20px;
@@ -903,6 +904,7 @@
         }
 
         .modal-head {
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -931,6 +933,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
             transition: background 0.2s, color 0.2s;
         }
 
@@ -943,12 +946,20 @@
         .modal-body {
             padding: 22px;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             color: #d4e3db;
             font-size: 14px;
             line-height: 1.7;
             display: flex;
             flex-direction: column;
             gap: 16px;
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        /* Важно для мобильных: чтобы карточки FAQ и блоки не сжимались и не обрезались */
+        .modal-body > * {
+            flex-shrink: 0;
         }
 
         .modal-block {
@@ -1250,6 +1261,7 @@
             border: 1px solid var(--border);
             border-radius: 14px;
             overflow: hidden;
+            flex-shrink: 0;
         }
 
         .faq-q {
@@ -1275,6 +1287,7 @@
         .faq-arrow {
             color: var(--emerald);
             font-size: 12px;
+            flex-shrink: 0;
             transition: transform 0.25s ease;
         }
 
@@ -1288,6 +1301,9 @@
             color: #c7d9cf;
             font-size: 14px;
             border-top: 1px solid rgba(30, 59, 45, 0.6);
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
         }
 
         .faq-item.open .faq-a {
@@ -1538,6 +1554,16 @@
         }
 
         @media (max-width: 640px) {
+            .modal-backdrop {
+                padding: 10px;
+            }
+            .modal-window {
+                max-height: 92dvh;
+                max-height: 92vh;
+            }
+            .modal-body {
+                padding: 16px;
+            }
             .modal-split { grid-template-columns: 1fr; }
             .modal-split-img { max-width: 240px; margin: 0 auto; }
             .lightbox-nav.prev { left: 6px; }
@@ -2275,7 +2301,7 @@
                                 '<p>У 2022 годзе праект атрымаў назву «СПАДЧЫНА» ў гонар 100-годдзя чацвёртага зборніка Янкі Купалы «Спадчына» (1922). Гэта першы зборнік беларускага класіка, упершыню выдадзены ў Мінску.</p>' +
                                 '<p>На раннім этапе карыстальнікі праекта мелі магчымасць спампоўваць гульнявыя карты праз Telegram-бота, які даваў доступ да віртуальных аб’ектаў. Аднак у 2024 годзе, у сувязі з тэхнічнымі абмежаваннямі, праца бота была спынена. У якасці альтэрнатывы быў створаны сайт праекта, які дае карыстальнікам доступ да спампоўвання гульнявых светаў, створаных у Minecraft на аснове славутасцяў Беларусі. Распрацоўка сайта вялася ў перыяд навучання аўтара ў Гродзенскім дзяржаўным каледжы тэхнікі, тэхналогій і дызайну, што дазволіла аб’яднаць тэхнічныя навыкі з культурнай ініцыятывай. Усе карты распрацаваны для камп’ютарнай версіі Minecraft і функцыянуюць на версіі 1.12.2.</p>' +
                                 '<figure class="modal-figure">' +
-                                    '<img src="./history.jpg" alt="Гісторыя праекта СПАДЧЫНА" onerror="this.style.display=\'none\'; this.src=\'./faq.png\';">' +
+                                    '<img src="./history.jpg" alt="Гісторыя праекта СПАДЧЫНА" onerror="this.onerror=null; this.src=\'./faq.png\';">' +
                                     '<figcaption>Стварэнне і развіццё праекта «СПАДЧЫНА»</figcaption>' +
                                 '</figure>' +
                             '</div>' +
@@ -2312,7 +2338,7 @@
                             '<p>В 2022 году проект получил название «СПАДЧЫНА» в честь 100-летия четвертого сборника Янки Купалы «Спадчына» (1922). Это первый сборник белорусского классика, впервые изданный в Минске.</p>' +
                             '<p>На раннем этапе пользователи проекта имели возможность скачивать игровые карты через Telegram-бота, который предоставлял доступ к виртуальным объектам. Однако в 2024 году, в связи с техническими ограничениями, работа бота была прекращена. В качестве альтернативы был создан сайт проекта, предоставляющий пользователям доступ к скачиванию игровых миров, созданных в Minecraft на основе достопримечательностей Беларуси. Разработка сайта велась в период обучения автора в Гродненском государственном колледже техники, технологий и дизайна, что позволило объединить технические навыки с культурной инициативой. Все карты разработаны для компьютерной версии Minecraft и функционируют на версии 1.12.2.</p>' +
                             '<figure class="modal-figure">' +
-                                '<img src="./history.jpg" alt="История проекта СПАДЧЫНА" onerror="this.style.display=\'none\'; this.src=\'./faq.png\';">' +
+                                '<img src="./history.jpg" alt="История проекта СПАДЧЫНА" onerror="this.onerror=null; this.src=\'./faq.png\';">' +
                                 '<figcaption>Создание и развитие проекта «СПАДЧЫНА»</figcaption>' +
                             '</figure>' +
                         '</div>' +
@@ -2346,7 +2372,6 @@
                 if (key === "faq") {
                     var list = faqItems[lang] || faqItems.ru;
                     var html = "";
-                    // Все вопросы изначально закрыты — пользователь сам раскрывает
                     for (var i = 0; i < list.length; i++) {
                         html +=
                             '<div class="faq-item">' +
@@ -2616,7 +2641,6 @@
                 }
             });
 
-            /* ========== GLOBAL IMAGE CLICK -> LIGHTBOX ========== */
             document.addEventListener("click", function (e) {
                 var target = e.target;
                 if (!target || target.tagName !== "IMG") return;
@@ -2643,7 +2667,6 @@
                 });
             }
 
-            /* ========== ROUTE / 404 HANDLER ========== */
             function checkRoute() {
                 var hash = (window.location.hash || "").toLowerCase();
                 var search = (window.location.search || "").toLowerCase();
@@ -2664,7 +2687,6 @@
 
             window.addEventListener("hashchange", checkRoute);
 
-            /* ========== SAFE 8-BIT PRELOADER ========== */
             function startPreloader() {
                 var preloader = document.getElementById("preloader");
                 var bar = document.getElementById("preloader-bar");
@@ -2692,7 +2714,6 @@
                 }, 1200);
             }
 
-            /* ========== BACKGROUND VOXEL CANVAS ========== */
             function initCanvas() {
                 var canvas = document.getElementById("voxel-canvas");
                 if (!canvas || !canvas.getContext) return;
@@ -2736,7 +2757,6 @@
                 draw();
             }
 
-            /* ========== BOOT ========== */
             function init() {
                 applyTranslations();
                 initCanvas();
