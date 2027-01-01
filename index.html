@@ -277,7 +277,6 @@
         }
         .hero-media-card:hover img { transform: scale(1.02); }
 
-        /* Полоса орнамента + 4 карточки достопримечательностей */
         .landmarks-strip {
             margin-top: 28px;
             border-radius: 16px;
@@ -467,9 +466,10 @@
 
         /* ========== SOCIALS & FAQ ========== */
         .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
-        .social-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: #0e1c15; border: 1px solid var(--border); color: var(--text-main); text-decoration: none; }
+        .social-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: #0e1c15; border: 1px solid var(--border); color: var(--text-main); text-decoration: none; transition: border-color 0.2s, background 0.2s; }
         .social-card:hover { background: #14281f; border-color: var(--emerald); }
-        .social-icon-box { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; font-weight: 800; }
+        .social-icon-box { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
+        .social-icon-box svg { width: 22px; height: 22px; display: block; }
         .social-icon-box.yt { background: rgba(255, 0, 0, 0.16); color: #ff4d4d; }
         .social-icon-box.tg { background: rgba(34, 158, 217, 0.18); color: #38bdf8; }
         .social-icon-box.tt { background: rgba(236, 72, 153, 0.16); color: #f472b6; }
@@ -503,8 +503,13 @@
         .footer-links a { color: var(--text-muted); font-size: 13px; text-decoration: none; }
         .footer-links a:hover { color: var(--emerald); }
         .footer-socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-        .footer-soc-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border); color: #d6e4dd; font-size: 13px; font-weight: 600; text-decoration: none; }
+        .footer-soc-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border); color: #d6e4dd; font-size: 13px; font-weight: 600; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+        .footer-soc-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
         .footer-soc-btn:hover { border-color: var(--emerald); color: #6ee7b7; }
+        .footer-soc-btn.yt:hover { color: #ff4d4d; border-color: rgba(255, 77, 77, 0.5); }
+        .footer-soc-btn.tg:hover { color: #38bdf8; border-color: rgba(56, 189, 248, 0.5); }
+        .footer-soc-btn.tt:hover { color: #f472b6; border-color: rgba(244, 114, 182, 0.5); }
+        .footer-soc-btn.mail:hover { color: #fbbf24; border-color: rgba(251, 191, 36, 0.5); }
         .footer-legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
         .footer-legal-btn { background: rgba(18, 35, 27, 0.7); border: 1px solid var(--border); color: #bfd2c8; padding: 7px 12px; border-radius: 9px; font-size: 12px; cursor: pointer; }
         .footer-legal-btn:hover { border-color: var(--emerald); color: #6ee7b7; }
@@ -515,9 +520,7 @@
         @media (max-width: 980px) {
             .nav-desktop { display: none; }
             .burger-btn { display: flex; }
-            .hero {
-                padding: 0 0 28px;
-            }
+            .hero { padding: 0 0 28px; }
             .hero-grid {
                 position: relative;
                 grid-template-columns: 1fr;
@@ -527,10 +530,7 @@
                 padding: 36px 16px 28px;
                 overflow: hidden;
             }
-            .hero-grid > div:first-child {
-                position: relative;
-                z-index: 2;
-            }
+            .hero-grid > div:first-child { position: relative; z-index: 2; }
             .hero-media-card {
                 position: absolute;
                 inset: 0;
@@ -561,23 +561,12 @@
                 transform: scale(1.08);
                 transform-origin: 28% 22%;
             }
-            .hero-desc {
-                margin-left: auto;
-                margin-right: auto;
-                color: #eef5f1;
-                text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
-            }
-            .hero h1 {
-                text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
-            }
+            .hero-desc { margin-left: auto; margin-right: auto; color: #eef5f1; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85); }
+            .hero h1 { text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9); }
             .hero-actions { justify-content: center; }
             .hero .container { padding: 0; }
             .landmarks-grid { grid-template-columns: repeat(2, 1fr); }
-            .landmarks-strip,
-            .stats-grid {
-                margin-left: 16px;
-                margin-right: 16px;
-            }
+            .landmarks-strip, .stats-grid { margin-left: 16px; margin-right: 16px; }
             .cookie-banner { flex-direction: column; align-items: flex-start; }
         }
         @media (max-width: 640px) {
@@ -824,10 +813,22 @@
             </div>
 
             <div class="footer-socials">
-                <a class="footer-soc-btn" href="https://www.youtube.com/@project.spadchina" target="_blank" rel="noopener">YouTube</a>
-                <a class="footer-soc-btn" href="https://t.me/spdchn_bot" target="_blank" rel="noopener">Telegram</a>
-                <a class="footer-soc-btn" href="https://www.tiktok.com/@project.spadchina" target="_blank" rel="noopener">TikTok</a>
-                <a class="footer-soc-btn" href="mailto:project.spadchina@yandex.by">Email</a>
+                <a class="footer-soc-btn yt" href="https://www.youtube.com/@project.spadchina" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                    <span>YouTube</span>
+                </a>
+                <a class="footer-soc-btn tg" href="https://t.me/spdchn_bot" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    <span>Telegram</span>
+                </a>
+                <a class="footer-soc-btn tt" href="https://www.tiktok.com/@project.spadchina" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    <span>TikTok</span>
+                </a>
+                <a class="footer-soc-btn mail" href="mailto:project.spadchina@yandex.by">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.236-8 4.8-8-4.8V6l8 4.8L20 6v2.236z"/></svg>
+                    <span>Email</span>
+                </a>
             </div>
 
             <div class="footer-legal-links">
@@ -895,6 +896,13 @@
                 "./sobor.png",
                 "./belarus.png"
             ];
+
+            var SVG_ICONS = {
+                yt: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+                tg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>',
+                tt: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>',
+                mail: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.236-8 4.8-8-4.8V6l8 4.8L20 6v2.236z"/></svg>'
+            };
 
             var i18n = {
                 ru: {
@@ -1094,7 +1102,34 @@
                     return '<div class="modal-block"><h4>О проекте «СПАДЧЫНА»</h4><p>«СПАДЧЫНА» – грандиозный проект по созданию достопримечательностей Республики Беларусь в стилистике популярной компьютерной игры «Minecraft». Проект направлен с целью создать с помощью игры Minecraft виртуальную экскурсию по знаменитым местам Беларуси, показать пользу игры в творческом развитии.</p></div><div class="modal-block"><h4>Почему этот проект называется «Спадчына»?</h4><div class="modal-split"><div class="modal-split-img"><img src="./kupala.png" alt="Янка Купала — Спадчына" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';"><div class="modal-split-fallback">Янка Купала<br>«Спадчына» (1922)</div></div><div><p>Данный проект был назван в честь 100-летия выхода четвертого сборника Янки Купалы «Спадчына» (1922). Это первый сборник белорусского классика, который был издан впервые в Минске – столице молодой Беларуси.</p><p>С этого момента «СПАДЧЫНА» начала формироваться как первый в Беларуси интернет-проект по разработке виртуальной экскурсии по нашей стране в стиле популярной компьютерной игры Minecraft.</p></div></div></div><div class="modal-block" style="text-align:center;"><img src="./full-logo.png" alt="СПАДЧЫНА" class="modal-full-logo" onerror="this.style.display=\'none\';"><p style="font-weight:600; color:#6ee7b7;">Приглашаем вас на увлекательное путешествие по виртуальному наследию!</p></div>';
                 }
                 if (key === "history") {
-                    return '<div class="modal-block"><h4>Этапы становления</h4><p>Развитие проекта началось в 2019 году, когда автору было 13 лет: он начал создавать и публиковать видеоматериалы на YouTube-канале, где представлял виртуальные реконструкции исторических объектов Беларуси в игровом пространстве Minecraft.</p><p>В 2022 году проект получил название «СПАДЧЫНА» в честь 100-летия четвертого сборника Янки Купалы «Спадчына» (1922).</p><figure class="modal-figure"><img src="./faq.png" alt="История проекта" onerror="this.style.display=\'none\';"><figcaption>Создание и развитие проекта «СПАДЧЫНА»</figcaption></figure></div><div class="modal-block"><h4>Технические особенности</h4><p>Для редактирования карт используется внешняя программа MCEdit. Все карты работают на Minecraft Java Edition 1.12.2.</p><figure class="modal-figure"><img src="./mcedit.jpg" alt="MCEdit" onerror="this.style.display=\'none\';"><figcaption>Интерфейс программы MCEdit</figcaption></figure></div><div class="modal-block"><h4>Достижения</h4><p>В 2021 году проект одержал победу в зональном туре республиканского конкурса «100 идей для Беларуси».</p><figure class="modal-figure"><img src="./diplom.jpg" alt="Диплом" onerror="this.style.display=\'none\';"><figcaption>Диплом победителя «100 идей для Беларуси»</figcaption></figure></div>';
+                    if (lang === "by") {
+                        return '' +
+                            '<div class="modal-block"><h4>Этапы станаўлення</h4>' +
+                            '<p>Развіццё праекта пачалося ў 2019 годзе, калі аўтару было 13 гадоў: ён пачаў ствараць і публікаваць відэаматэрыялы на YouTube-канале, дзе прадстаўляў віртуальныя рэканструкцыі гістарычных аб’ектаў Беларусі ў гульнявой прасторы Minecraft.</p>' +
+                            '<p>У 2022 годзе праект атрымаў назву «СПАДЧЫНА» ў гонар 100-годдзя чацвёртага зборніка Янкі Купалы «Спадчына» (1922). З гэтага часу пачалося сістэмнае напаўненне карт па ўсіх шасці абласцях Беларусі: замкаў, храмаў, плошчаў і мемарыяльных комплексаў.</p>' +
+                            '<figure class="modal-figure"><img src="./faq.png" alt="Гісторыя праекта" onerror="this.style.display=\'none\';"><figcaption>Стварэнне і развіццё праекта «СПАДЧЫНА»</figcaption></figure></div>' +
+                            '<div class="modal-block"><h4>Тэхнічныя асаблівасці</h4>' +
+                            '<p>Для рэдагавання карт выкарыстоўваецца знешняя праграма <strong>MCEdit</strong>, якая дазваляе працаваць з буйнымі вылучэннямі і ўзводзіць архітэктурныя аб’екты ў маштабе, набліжаным да рэальнага. Усе карты праекта працуюць на <strong>Minecraft Java Edition 1.12.2</strong>.</p>' +
+                            '<p>Кожная вобласць сабрана ў асобны архіў <code>.rar</code> і даступная для прамога спампоўвання з афіцыйнага сайта <strong>spadchina.of.by/download</strong>.</p>' +
+                            '<figure class="modal-figure"><img src="./mcedit.jpg" alt="MCEdit" onerror="this.style.display=\'none\';"><figcaption>Інтэрфейс праграмы MCEdit</figcaption></figure></div>' +
+                            '<div class="modal-block"><h4>Дасягненні і прызнанне</h4>' +
+                            '<p>У 2021 годзе праект атрымаў перамогу ў занальным туры рэспубліканскага моладзевага конкурсу <strong>«100 ідэй для Беларусі»</strong>, пацвердзіўшы сваю культурную і адукацыйную каштоўнасць.</p>' +
+                            '<p>У верасні 2025 года афіцыйны сайт <strong>spadchina.of.by</strong> быў зарэгістраваны ў нацыянальнай даменнай зоне .by (БелГІЭ).</p>' +
+                            '<figure class="modal-figure"><img src="./diplom.jpg" alt="Дыплом" onerror="this.style.display=\'none\';"><figcaption>Дыплом пераможцы «100 ідэй для Беларусі»</figcaption></figure></div>';
+                    }
+                    return '' +
+                        '<div class="modal-block"><h4>Этапы становления</h4>' +
+                        '<p>Развитие проекта началось в 2019 году, когда автору было 13 лет: он начал создавать и публиковать видеоматериалы на YouTube-канале, где представлял виртуальные реконструкции исторических объектов Беларуси в игровом пространстве Minecraft.</p>' +
+                        '<p>В 2022 году проект получил название «СПАДЧЫНА» в честь 100-летия четвертого сборника Янки Купалы «Спадчына» (1922). С этого времени началось системное наполнение карт по всем шести областям Беларуси: замков, храмов, площадей и мемориальных комплексов.</p>' +
+                        '<figure class="modal-figure"><img src="./faq.png" alt="История проекта" onerror="this.style.display=\'none\';"><figcaption>Создание и развитие проекта «СПАДЧЫНА»</figcaption></figure></div>' +
+                        '<div class="modal-block"><h4>Технические особенности</h4>' +
+                        '<p>Для редактирования карт используется внешняя программа <strong>MCEdit</strong>, которая позволяет работать с крупными выделениями и возводить архитектурные объекты в масштабе, приближенном к реальному. Все карты проекта работают на <strong>Minecraft Java Edition 1.12.2</strong>.</p>' +
+                        '<p>Каждая область собрана в отдельный архив <code>.rar</code> и доступна для прямого скачивания с официального сайта <strong>spadchina.of.by/download</strong>.</p>' +
+                        '<figure class="modal-figure"><img src="./mcedit.jpg" alt="MCEdit" onerror="this.style.display=\'none\';"><figcaption>Интерфейс программы MCEdit</figcaption></figure></div>' +
+                        '<div class="modal-block"><h4>Достижения и признание</h4>' +
+                        '<p>В 2021 году проект одержал победу в зональном туре республиканского молодёжного конкурса <strong>«100 идей для Беларуси»</strong>, подтвердив свою культурную и образовательную ценность.</p>' +
+                        '<p>В сентябре 2025 года официальный сайт <strong>spadchina.of.by</strong> был зарегистрирован в национальной доменной зоне .by (БелГИЭ).</p>' +
+                        '<figure class="modal-figure"><img src="./diplom.jpg" alt="Диплом" onerror="this.style.display=\'none\';"><figcaption>Диплом победителя «100 идей для Беларуси»</figcaption></figure></div>';
                 }
                 if (key === "faq") {
                     var list = faqItems[lang] || faqItems.ru;
@@ -1103,10 +1138,41 @@
                     }).join("");
                 }
                 if (key === "author") {
-                    return '<div class="modal-block"><div class="modal-split"><div class="modal-split-img"><img src="./author.jpg" alt="Андрей Солтан" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';"><div class="modal-split-fallback">Андрей Солтан<br>Автор проекта</div></div><div><h4>Андрей Солтан</h4><p><strong>Андрей Солтан</strong> — автор и разработчик сайта проекта «СПАДЧЫНА».</p><p>Родился 24 октября 2006 года в агрогородке Гудевичи Мостовского района Гродненской области.</p><p>В 2023–2026 годах обучался в Гродненском государственном колледже техники, технологий и дизайна. В 2026 году поступил на заочную форму обучения в ЧПОУ «Финансово-экономический колледж» по специальности 09.02.11 «Разработка и управление программным обеспечением».</p></div></div></div>';
+                    if (lang === "by") {
+                        return '' +
+                            '<div class="modal-block"><div class="modal-split">' +
+                            '<div class="modal-split-img"><img src="./author.jpg" alt="Андрэй Солтан" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';"><div class="modal-split-fallback">Андрэй Солтан<br>Аўтар праекта</div></div>' +
+                            '<div><h4>Андрэй Солтан</h4>' +
+                            '<p><strong>Андрэй Солтан</strong> — аўтар і распрацоўшчык сайта праекта «СПАДЧЫНА — Беларусь у Minecraft».</p>' +
+                            '<p>Нарадзіўся 24 кастрычніка 2006 года ў аграгарадку Гудзевічы Мастоўскага раёна Гродзенскай вобласці.</p>' +
+                            '<p>У 2023–2026 гадах навучаўся ў Гродзенскім дзяржаўным каледжы тэхнікі, тэхналогій і дызайну. У 2026 годзе паступіў на завочную форму навучання ў ЧПОУ «Фінансава-эканамічны каледж» па спецыяльнасці 09.02.11 «Распрацоўка і кіраванне праграмным забеспячэннем».</p>' +
+                            '</div></div></div>' +
+                            '<div class="modal-block"><h4>Пра працу над праектам</h4>' +
+                            '<p>Ідэя праекта нарадзілася з цікавасці да гісторыі і архітэктуры Беларусі, а таксама жадання паказаць, што камп’ютарная гульня можа быць не толькі забавай, але і пляцоўкай для творчасці, вывучэння роднага краю і віртуальнага турызму.</p>' +
+                            '<p>З 2019 года Андрэй самастойна развівае YouTube-канал праекта, стварае віртуальныя рэканструкцыі беларускіх славутасцяў у Minecraft і падтрымлівае афіцыйны сайт <strong>spadchina.of.by</strong>. Праект носіць выключна некамерцыйны характар.</p></div>';
+                    }
+                    return '' +
+                        '<div class="modal-block"><div class="modal-split">' +
+                        '<div class="modal-split-img"><img src="./author.jpg" alt="Андрей Солтан" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';"><div class="modal-split-fallback">Андрей Солтан<br>Автор проекта</div></div>' +
+                        '<div><h4>Андрей Солтан</h4>' +
+                        '<p><strong>Андрей Солтан</strong> — автор и разработчик сайта проекта «СПАДЧЫНА — Беларусь в Minecraft».</p>' +
+                        '<p>Родился 24 октября 2006 года в агрогородке Гудевичи Мостовского района Гродненской области.</p>' +
+                        '<p>В 2023–2026 годах обучался в Гродненском государственном колледже техники, технологий и дизайна. В 2026 году поступил на заочную форму обучения в ЧПОУ «Финансово-экономический колледж» по специальности 09.02.11 «Разработка и управление программным обеспечением».</p>' +
+                        '</div></div></div>' +
+                        '<div class="modal-block"><h4>О работе над проектом</h4>' +
+                        '<p>Идея проекта родилась из интереса к истории и архитектуре Беларуси, а также желания показать, что компьютерная игра может быть не только развлечением, но и площадкой для творчества, изучения родного края и виртуального туризма.</p>' +
+                        '<p>С 2019 года Андрей самостоятельно развивает YouTube-канал проекта, создаёт виртуальные реконструкции белорусских достопримечательностей в Minecraft и поддерживает официальный сайт <strong>spadchina.of.by</strong>. Проект носит исключительно некоммерческий характер.</p></div>';
                 }
                 if (key === "contacts") {
-                    return '<div class="modal-block"><h4>Официальные ресурсы и социальные сети</h4><p>Сайт: <strong>spadchina.of.by</strong></p><div class="social-grid"><a class="social-card" href="https://www.youtube.com/@project.spadchina" target="_blank" rel="noopener"><div class="social-icon-box yt">YT</div><div class="social-info"><strong>YouTube</strong><span>@project.spadchina</span></div></a><a class="social-card" href="https://t.me/spdchn_bot" target="_blank" rel="noopener"><div class="social-icon-box tg">TG</div><div class="social-info"><strong>Telegram</strong><span>@spdchn_bot</span></div></a><a class="social-card" href="https://www.tiktok.com/@project.spadchina" target="_blank" rel="noopener"><div class="social-icon-box tt">TT</div><div class="social-info"><strong>TikTok</strong><span>@project.spadchina</span></div></a><a class="social-card" href="mailto:project.spadchina@yandex.by"><div class="social-icon-box mail">@</div><div class="social-info"><strong>Email</strong><span>project.spadchina@yandex.by</span></div></a></div></div>';
+                    var heading = lang === "by" ? "Афіцыйныя рэсурсы і сацыяльныя сеткі" : "Официальные ресурсы и социальные сети";
+                    var siteLabel = lang === "by" ? "Сайт:" : "Сайт:";
+                    return '<div class="modal-block"><h4>' + heading + '</h4><p>' + siteLabel + ' <strong>spadchina.of.by</strong></p>' +
+                        '<div class="social-grid">' +
+                        '<a class="social-card" href="https://www.youtube.com/@project.spadchina" target="_blank" rel="noopener"><div class="social-icon-box yt">' + SVG_ICONS.yt + '</div><div class="social-info"><strong>YouTube</strong><span>@project.spadchina</span></div></a>' +
+                        '<a class="social-card" href="https://t.me/spdchn_bot" target="_blank" rel="noopener"><div class="social-icon-box tg">' + SVG_ICONS.tg + '</div><div class="social-info"><strong>Telegram</strong><span>@spdchn_bot</span></div></a>' +
+                        '<a class="social-card" href="https://www.tiktok.com/@project.spadchina" target="_blank" rel="noopener"><div class="social-icon-box tt">' + SVG_ICONS.tt + '</div><div class="social-info"><strong>TikTok</strong><span>@project.spadchina</span></div></a>' +
+                        '<a class="social-card" href="mailto:project.spadchina@yandex.by"><div class="social-icon-box mail">' + SVG_ICONS.mail + '</div><div class="social-info"><strong>Email</strong><span>project.spadchina@yandex.by</span></div></a>' +
+                        '</div></div>';
                 }
                 return "";
             }
@@ -1245,16 +1311,28 @@
                 window.openLightbox(src);
             });
 
+            function restoreSpaRedirect() {
+                try {
+                    var saved = sessionStorage.getItem("spadchina_redirect");
+                    if (saved) {
+                        sessionStorage.removeItem("spadchina_redirect");
+                        if (window.location.protocol !== "file:" && window.history && window.history.replaceState) {
+                            window.history.replaceState({}, "", saved);
+                        }
+                    }
+                } catch (e) {}
+            }
+
             function checkRoute() {
                 var path = (window.location.pathname || "").toLowerCase();
                 var hash = (window.location.hash || "").toLowerCase();
                 if (path.indexOf("404") !== -1 || hash === "#404") { window.switchView("404"); return; }
-                if (path.endsWith("/download")) window.switchView("download");
-                else if (path.endsWith("/project")) window.openModal("about");
-                else if (path.endsWith("/history")) window.openModal("history");
-                else if (path.endsWith("/faq")) window.openModal("faq");
-                else if (path.endsWith("/author")) window.openModal("author");
-                else if (path.endsWith("/contacts")) window.openModal("contacts");
+                if (path.endsWith("/download") || path.endsWith("/download/")) window.switchView("download");
+                else if (path.endsWith("/project") || path.endsWith("/project/")) window.openModal("about");
+                else if (path.endsWith("/history") || path.endsWith("/history/")) window.openModal("history");
+                else if (path.endsWith("/faq") || path.endsWith("/faq/")) window.openModal("faq");
+                else if (path.endsWith("/author") || path.endsWith("/author/")) window.openModal("author");
+                else if (path.endsWith("/contacts") || path.endsWith("/contacts/")) window.openModal("contacts");
             }
 
             window.addEventListener("popstate", checkRoute);
@@ -1305,6 +1383,7 @@
             applyTranslations();
             initCanvas();
             startPreloader();
+            restoreSpaRedirect();
             checkRoute();
         })();
     </script>
