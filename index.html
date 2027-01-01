@@ -186,7 +186,7 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
         .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
 
-        /* ========== HERO (КАК НА СКРИНШОТЕ + НАЗВАНИЕ ПРОЕКТА) ========== */
+        /* ========== HERO ========== */
         .hero {
             position: relative;
             overflow: hidden;
@@ -240,13 +240,6 @@
             font-size: 12px;
             font-weight: 700;
             margin-bottom: 14px;
-        }
-
-        .hero-project-kicker {
-            font-size: clamp(16px, 2.2vw, 22px);
-            color: var(--emerald);
-            letter-spacing: 0.12em;
-            margin-bottom: 6px;
         }
 
         .hero h1 {
@@ -431,9 +424,8 @@
         .belgie-table th, .belgie-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
         .belgie-table th { color: var(--text-muted); font-weight: 600; width: 45%; }
         .belgie-table td { color: #fff; font-weight: 700; }
-        .sources-list { font-size: 13px; color: var(--text-muted); }
 
-        /* ========== LIGHTBOX (С ВСЕГДА ВИДИМЫМИ СТРЕЛКАМИ) ========== */
+        /* ========== LIGHTBOX ========== */
         .lightbox-backdrop {
             position: fixed;
             inset: 0;
@@ -477,8 +469,7 @@
         .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
         .social-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: #0e1c15; border: 1px solid var(--border); color: var(--text-main); text-decoration: none; }
         .social-card:hover { background: #14281f; border-color: var(--emerald); }
-        .social-icon-box { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
-        .social-icon-box svg { width: 22px; height: 22px; fill: currentColor; }
+        .social-icon-box { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; font-weight: 800; }
         .social-icon-box.yt { background: rgba(255, 0, 0, 0.16); color: #ff4d4d; }
         .social-icon-box.tg { background: rgba(34, 158, 217, 0.18); color: #38bdf8; }
         .social-icon-box.tt { background: rgba(236, 72, 153, 0.16); color: #f472b6; }
@@ -514,20 +505,78 @@
         .footer-socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
         .footer-soc-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border); color: #d6e4dd; font-size: 13px; font-weight: 600; text-decoration: none; }
         .footer-soc-btn:hover { border-color: var(--emerald); color: #6ee7b7; }
-        .footer-soc-btn svg { width: 16px; height: 16px; fill: currentColor; }
         .footer-legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
         .footer-legal-btn { background: rgba(18, 35, 27, 0.7); border: 1px solid var(--border); color: #bfd2c8; padding: 7px 12px; border-radius: 9px; font-size: 12px; cursor: pointer; }
         .footer-legal-btn:hover { border-color: var(--emerald); color: #6ee7b7; }
         .footer-copy { font-size: 13px; font-weight: 700; color: #d6e4dd; }
         .footer-disclaimer { font-size: 12px; color: var(--text-muted); max-width: 780px; line-height: 1.5; padding: 10px 16px; background: rgba(18, 35, 27, 0.55); border: 1px solid var(--border); border-radius: 10px; }
 
+        /* ========== MOBILE: СТИВ В ВЫШИВАНКЕ НА ВЕСЬ ЭКРАН HERO (ПК НЕ ЗАТРОНУТ) ========== */
         @media (max-width: 980px) {
             .nav-desktop { display: none; }
             .burger-btn { display: flex; }
-            .hero-grid { grid-template-columns: 1fr; text-align: center; }
-            .hero-desc { margin-left: auto; margin-right: auto; }
+            .hero {
+                padding: 0 0 28px;
+            }
+            .hero-grid {
+                position: relative;
+                grid-template-columns: 1fr;
+                text-align: center;
+                min-height: calc(100dvh - 64px);
+                align-content: center;
+                padding: 36px 16px 28px;
+                overflow: hidden;
+            }
+            .hero-grid > div:first-child {
+                position: relative;
+                z-index: 2;
+            }
+            .hero-media-card {
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                cursor: default;
+            }
+            .hero-media-card::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    180deg,
+                    rgba(7, 16, 12, 0.58) 0%,
+                    rgba(7, 16, 12, 0.78) 55%,
+                    rgba(7, 16, 12, 0.94) 100%
+                );
+                pointer-events: none;
+            }
+            .hero-media-card img {
+                width: 100%;
+                height: 100%;
+                aspect-ratio: auto;
+                object-fit: cover;
+                object-position: center 20%;
+                transform: none;
+            }
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+                color: #eef5f1;
+                text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+            }
+            .hero h1 {
+                text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+            }
             .hero-actions { justify-content: center; }
+            .hero .container { padding: 0; }
             .landmarks-grid { grid-template-columns: repeat(2, 1fr); }
+            .landmarks-strip,
+            .stats-grid {
+                margin-left: 16px;
+                margin-right: 16px;
+            }
             .cookie-banner { flex-direction: column; align-items: flex-start; }
         }
         @media (max-width: 640px) {
@@ -613,7 +662,6 @@
                     <div class="hero-grid">
                         <div>
                             <div class="hero-badge" data-i18n="hero_badge">Официальный ресурс spadchina.of.by • Minecraft 1.12.2</div>
-                            <div class="hero-project-kicker pixel-text">СПАДЧЫНА</div>
                             <h1 class="pixel-text" data-i18n="hero_title">СПАДЧЫНА — БЕЛАРУСЬ В MINECRAFT</h1>
                             <p class="hero-desc" data-i18n="hero_desc">Исследуй историю и архитектуру родного края в кубическом мире! Виртуальные экскурсии по замкам, площадям и мемориалам Беларуси.</p>
                             <div class="hero-actions">
@@ -623,12 +671,12 @@
                             </div>
                         </div>
 
-                        <div class="hero-media-card" onclick="openGalleryLightbox(2)" title="Нажмите, чтобы открыть галерею со стрелками">
+                        <div class="hero-media-card" onclick="if (window.innerWidth > 980) openGalleryLightbox(2);" title="Нажмите, чтобы открыть галерею со стрелками">
                             <img src="./steve.png" alt="СПАДЧЫНА — персонаж на фоне Ворот Минска" onerror="this.src='./minsk-t.png';">
                         </div>
                     </div>
 
-                    <!-- 4 карточки с белорусским орнаментом (клик открывает лайтбокс со стрелками, БЕЗ перехода на /download) -->
+                    <!-- 4 карточки с белорусским орнаментом -->
                     <div class="landmarks-strip">
                         <div class="ornament-bar"></div>
                         <div class="landmarks-grid">
@@ -960,7 +1008,7 @@
                 }
             }
 
-            /* ========== LIGHTBOX (С ВСЕГДА ВИДИМЫМИ СТРЕЛКАМИ) ========== */
+            /* ========== LIGHTBOX ========== */
             var lightboxGallery = [];
             var lightboxIndex = 0;
 
@@ -1024,7 +1072,7 @@
                 if (Math.abs(dx) > 45) window.lightboxStep(dx < 0 ? 1 : -1);
             }, { passive: true });
 
-            /* ========== MODALS (СОДЕРЖИМОЕ НЕ МЕНЯЛОСЬ) ========== */
+            /* ========== MODALS ========== */
             function getModalHtml(key, lang) {
                 if (key === "privacy") {
                     if (lang === "by") {
