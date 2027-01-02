@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>СПАДЧЫНА — Беларусь в Minecraft | Скачать карты Беларуси Minecraft 1.12.2</title>
 
+    <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://spadchina.of.by/full-logo.png">
+<meta property="og:image:secure_url" content="https://spadchina.of.by/full-logo.png">
+    
     <!-- Верификация Google и Яндекс -->
     <meta name="yandex-verification" content="cba8d2149bfe2e2d" />
     <meta name="google-site-verification" content="LuEuCZnA2KeiioPYj2g4sGB4WnrmlfJFcylWPD85pLA" />
@@ -1137,32 +1141,30 @@
                         return '<div class="faq-item"><button type="button" class="faq-q" onclick="window.toggleFaq(this)"><span>' + item.q + '</span><span class="faq-arrow">▼</span></button><div class="faq-a">' + item.a + '</div></div>';
                     }).join("");
                 }
-                if (key === "author") {
-                    if (lang === "by") {
-                        return '' +
-                            '<div class="modal-block"><div class="modal-split">' +
-                            '<div class="modal-split-img"><img src="./author.jpg" alt="Андрэй Солтан" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';"><div class="modal-split-fallback">Андрэй Солтан<br>Аўтар праекта</div></div>' +
-                            '<div><h4>Андрэй Солтан</h4>' +
-                            '<p><strong>Андрэй Солтан</strong> — аўтар і распрацоўшчык сайта праекта «СПАДЧЫНА — Беларусь у Minecraft».</p>' +
-                            '<p>Нарадзіўся 24 кастрычніка 2006 года ў аграгарадку Гудзевічы Мастоўскага раёна Гродзенскай вобласці.</p>' +
-                            '<p>У 2023–2026 гадах навучаўся ў Гродзенскім дзяржаўным каледжы тэхнікі, тэхналогій і дызайну. У 2026 годзе паступіў на завочную форму навучання ў ЧПОУ «Фінансава-эканамічны каледж» па спецыяльнасці 09.02.11 «Распрацоўка і кіраванне праграмным забеспячэннем».</p>' +
-                            '</div></div></div>' +
-                            '<div class="modal-block"><h4>Пра працу над праектам</h4>' +
-                            '<p>Ідэя праекта нарадзілася з цікавасці да гісторыі і архітэктуры Беларусі, а таксама жадання паказаць, што камп’ютарная гульня можа быць не толькі забавай, але і пляцоўкай для творчасці, вывучэння роднага краю і віртуальнага турызму.</p>' +
-                            '<p>З 2019 года Андрэй самастойна развівае YouTube-канал праекта, стварае віртуальныя рэканструкцыі беларускіх славутасцяў у Minecraft і падтрымлівае афіцыйны сайт <strong>spadchina.of.by</strong>. Праект носіць выключна некамерцыйны характар.</p></div>';
-                    }
-                    return '' +
-                        '<div class="modal-block"><div class="modal-split">' +
-                        '<div class="modal-split-img"><img src="./author.jpg" alt="Андрей Солтан" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';"><div class="modal-split-fallback">Андрей Солтан<br>Автор проекта</div></div>' +
-                        '<div><h4>Андрей Солтан</h4>' +
-                        '<p><strong>Андрей Солтан</strong> — автор и разработчик сайта проекта «СПАДЧЫНА — Беларусь в Minecraft».</p>' +
-                        '<p>Родился 24 октября 2006 года в агрогородке Гудевичи Мостовского района Гродненской области.</p>' +
-                        '<p>В 2023–2026 годах обучался в Гродненском государственном колледже техники, технологий и дизайна. В 2026 году поступил на заочную форму обучения в ЧПОУ «Финансово-экономический колледж» по специальности 09.02.11 «Разработка и управление программным обеспечением».</p>' +
-                        '</div></div></div>' +
-                        '<div class="modal-block"><h4>О работе над проектом</h4>' +
-                        '<p>Идея проекта родилась из интереса к истории и архитектуре Беларуси, а также желания показать, что компьютерная игра может быть не только развлечением, но и площадкой для творчества, изучения родного края и виртуального туризма.</p>' +
-                        '<p>С 2019 года Андрей самостоятельно развивает YouTube-канал проекта, создаёт виртуальные реконструкции белорусских достопримечательностей в Minecraft и поддерживает официальный сайт <strong>spadchina.of.by</strong>. Проект носит исключительно некоммерческий характер.</p></div>';
-                }
+                    if (key === "author") {
+    if (lang === "by") {
+        return '' +
+            '<div class="modal-block"><div class="modal-split">' +
+            '<div class="modal-split-img"><img src="./author.jpg" alt="Андрэй Солтан" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';"><div class="modal-split-fallback">Андрэй Солтан<br>Аўтар праекта</div></div>' +
+            '<div><h4>Андрэй Солтан</h4>' +
+            '<p><strong>Андрэй Солтан</strong> — аўтар і распрацоўшчык сайта праекта «СПАДЧЫНА — Беларусь у Minecraft».</p>' +
+            '<p>Нарадзіўся 24 кастрычніка 2006 года ў аграгарадку Гудзевічы Мастоўскага раёна Гродзенскай вобласці.</p>' +
+            '<p>У Гродне атрымаў прафесійна-тэхнічную адукацыю (ПТА) па спецыяльнасці «Абслугоўванне і рамонт вылічальных машын» з прысваеннем кваліфікацыі «Аператар ЭВМ (ПЭВМ)».</p>' +
+            '<p>Працуе па спецыяльнасці ў Мінску.</p>' +
+            '<p>Цяпер завочна атрымлівае сярэднюю прафесійную адукацыю (СПА — як ССА ў Беларусі) (г. Перм, Расійская Федэрацыя).</p>' +
+            '</div></div></div>';
+    }
+    return '' +
+        '<div class="modal-block"><div class="modal-split">' +
+        '<div class="modal-split-img"><img src="./author.jpg" alt="Андрей Солтан" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';"><div class="modal-split-fallback">Андрей Солтан<br>Автор проекта</div></div>' +
+        '<div><h4>Андрей Солтан</h4>' +
+        '<p><strong>Андрей Солтан</strong> — автор и разработчик сайта проекта «СПАДЧЫНА — Беларусь в Minecraft».</p>' +
+        '<p>Родился 24 октября 2006 года в агрогородке Гудевичи Мостовского района Гродненской области.</p>' +
+        '<p>В Гродно получил профессионально-техническое образование (ПТО) по специальности «Обслуживание и ремонт вычислительных машин» и квалификацию «Оператор ЭВМ (ПЭВМ)».</p>' +
+        '<p>Работает по специальности в Минске.</p>' +
+        '<p>В настоящее время заочно получает среднее профессиональное образование (СПО — как ССО в Беларуси) (г. Пермь, Российская Федерация).</p>' +
+        '</div></div></div>';
+}
                 if (key === "contacts") {
                     var heading = lang === "by" ? "Афіцыйныя рэсурсы і сацыяльныя сеткі" : "Официальные ресурсы и социальные сети";
                     var siteLabel = lang === "by" ? "Сайт:" : "Сайт:";
@@ -1324,16 +1326,18 @@
             }
 
             function checkRoute() {
-                var path = (window.location.pathname || "").toLowerCase();
-                var hash = (window.location.hash || "").toLowerCase();
-                if (path.indexOf("404") !== -1 || hash === "#404") { window.switchView("404"); return; }
-                if (path.endsWith("/download") || path.endsWith("/download/")) window.switchView("download");
-                else if (path.endsWith("/project") || path.endsWith("/project/")) window.openModal("about");
-                else if (path.endsWith("/history") || path.endsWith("/history/")) window.openModal("history");
-                else if (path.endsWith("/faq") || path.endsWith("/faq/")) window.openModal("faq");
-                else if (path.endsWith("/author") || path.endsWith("/author/")) window.openModal("author");
-                else if (path.endsWith("/contacts") || path.endsWith("/contacts/")) window.openModal("contacts");
-            }
+    var path = (window.location.pathname || "").toLowerCase().replace(/\/+$/, "") || "/";
+    var hash = (window.location.hash || "").toLowerCase();
+    if (path === "/404" || path.endsWith("/404.html") || hash === "#404") { window.switchView("404"); return; }
+    if (path === "/" || path === "/index.html") { window.switchView("home"); return; }
+    if (path === "/download") { window.switchView("download"); return; }
+    if (path === "/project") { window.openModal("about"); return; }
+    if (path === "/history") { window.openModal("history"); return; }
+    if (path === "/faq") { window.openModal("faq"); return; }
+    if (path === "/author") { window.openModal("author"); return; }
+    if (path === "/contacts") { window.openModal("contacts"); return; }
+    window.switchView("404");
+}
 
             window.addEventListener("popstate", checkRoute);
 
