@@ -1,0 +1,70 @@
+name: Generate OG Stubs
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-stubs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate route index.html stubs
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+          const IMAGE = "https://spadchina.of.by/imageX.png";
+          const pages = [
+            ["project", "О проекте — СПАДЧЫНА", "Виртуальные экскурсии по замкам, площадям и мемориалам Беларуси в Minecraft 1.12.2."],
+            ["history", "История проекта — СПАДЧЫНА", "Развитие проекта с 2019 года, работа в MCEdit и участие в конкурсах."],
+            ["faq", "FAQ — СПАДЧЫНА", "Ответы на частые вопросы: версия Minecraft 1.12.2, установка карт и MCEdit."],
+            ["author", "Об авторе — СПАДЧЫНА", "Андрей Солтан — автор и разработчик проекта «СПАДЧЫНА — Беларусь в Minecraft»."],
+            ["contacts", "Контакты — СПАДЧЫНА", "Официальные площадки проекта: YouTube, Telegram, TikTok и электронная почта."],
+            ["download", "Скачать карты — СПАДЧЫНА", "Прямое скачивание архивов карт 6 областей Беларуси для Minecraft 1.12.2."]
+          ];
+          for (const [dir, title, desc] of pages) {
+            fs.mkdirSync(path.join(process.cwd(), dir), { recursive: true });
+            const url = "https://spadchina.of.by/" + dir;
+            const html = `<!DOCTYPE html>
+          <html lang="ru">
+          <head>
+            <meta charset="UTF-8">
+            <title>${title}</title>
+            <meta name="description" content="${desc}">
+            <link rel="canonical" href="${url}">
+            <meta property="og:type" content="website">
+            <meta property="og:site_name" content="СПАДЧЫНА — Беларусь в Minecraft">
+            <meta property="og:title" content="${title}">
+            <meta property="og:description" content="${desc}">
+            <meta property="og:url" content="${url}">
+            <meta property="og:image" content="${IMAGE}">
+            <meta property="og:image:secure_url" content="${IMAGE}">
+            <meta property="og:locale" content="ru_RU">
+            <meta property="og:locale:alternate" content="be_BY">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:image" content="${IMAGE}">
+            <meta http-equiv="refresh" content="0;url=/">
+            <script>
+              try { sessionStorage.setItem("spadchina_redirect", "/${dir}"); } catch (e) {}
+              location.replace("/");
+            </script>
+          </head>
+          <body></body>
+          </html>`;
+            fs.writeFileSync(path.join(process.cwd(), dir, "index.html"), html, "utf8");
+          }
+          '
+      - name: Commit generated stubs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add project history faq author contacts download
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: generate OG stubs with imageX.png"
+            git push
+          fi
